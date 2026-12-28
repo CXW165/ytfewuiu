@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#72dcff"><title>兔跃飞车 · 星糖岛 | Bunny Dash</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="ico-sound" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9Q2 8 3 8H6L11 4Q13 3 13 5V19Q13 21 11 20L6 16H3Q2 16 2 15Z"/><path d="M16 8Q19 12 16 16M19 5Q25 12 19 19"/></symbol>
+<symbol id="ico-mute" viewBox="0 0 24 24"><path fill="currentColor" d="M2 9H6L12 4V20L6 15H2Z"/><path d="M16 9L22 15M22 9L16 15"/></symbol>
+<symbol id="ico-reset" viewBox="0 0 24 24"><path d="M3 5V11H9M3.5 10A9 9 0 1 1 5 18" stroke-width="3"/></symbol>
+<symbol id="ico-cam" viewBox="0 0 24 24"><path d="M4 7H7L9 4H15L17 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18V9Q2 7 4 7Z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+<symbol id="ico-pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="5"/></symbol>
+<symbol id="ico-map" viewBox="0 0 24 24"><path d="M3 5L9 3L15 6L21 4V19L15 21L9 18L3 20Z M9 3V18M15 6V21"/></symbol>
+<symbol id="ico-star" viewBox="0 0 40 40"><path fill="#ffce31" stroke="#ff962a" stroke-width="2.8" d="M18 4Q20 0 22 4L27 13L37 15Q40 16 37 19L30 26L31 35Q31 39 27 37L20 33L12 37Q8 39 9 35L10 26L3 19Q0 16 4 15L14 13Z"/><path d="M10 18L16 17L19 11" stroke="white" stroke-width="3"/></symbol>
+<symbol id="ico-flag" viewBox="0 0 32 32"><path stroke-width="3" d="M4 29L9 4"/><path fill="white" stroke="currentColor" d="M9 5C15 1 23 10 30 5L27 20C20 25 12 16 6 20Z"/><path fill="currentColor" stroke="none" d="M9 5L16 5L15 10L22 11L21 16L28 15L27 20L20 21L21 16L14 15L13 19L6 20L7 15L14 15L15 10L8 10ZM23 6L30 5L29 10L22 11Z"/></symbol>
+<symbol id="ico-bolt" viewBox="0 0 30 36"><path d="M14 2L3 21H14L10 34L28 13H17L23 2Z" fill="currentColor" stroke-width="2"/></symbol>
+<symbol id="ico-left" viewBox="0 0 32 32"><path stroke-width="6" d="M20 6L10 16L20 26"/></symbol>
+<symbol id="ico-gas" viewBox="0 0 32 32"><path stroke-width="5" d="M6 23L16 14L26 23M6 13L16 4L26 13"/></symbol>
+<symbol id="ico-brake" viewBox="0 0 32 32"><path stroke-width="5" d="M6 11L16 21L26 11"/></symbol>
+<symbol id="ico-bun" viewBox="0 0 84 84"><g stroke="#563861" stroke-width="3.5"><path fill="#fffdf9" d="M26 32C9 0 32 -8 39 29L46 29C50 -8 76 -1 59 32C86 46 79 78 43 78C6 78 0 47 26 32Z"/><path stroke="#ff88ad" stroke-width="5.5" d="M30 14L33 26M57 14L53 26"/><path stroke-width="5" d="M30 49V53M56 49V53"/><path stroke-width="2.8" d="M37 58Q40 63 43 58Q46 63 49 58"/><path stroke="#ff8ba5" stroke-width="6" d="M20 59H25M61 59H66"/></g></symbol>
+</defs></svg>
+<canvas id="view"></canvas><canvas id="fx"></canvas>
+<div id="hud">
+<div id="profile"><div class="avatar"><svg><use href="#ico-bun"/></svg></div><div class="identity"><div><strong id="district">蜜桃海湾</strong><span id="mode">自由驾驶</span></div><div class="miniTitle">BUNNY DASH <i></i></div></div><div class="score"><svg><use href="#ico-star"/></svg><span id="coins">0</span></div></div>
+<button id="race"><svg><use href="#ico-flag"/></svg><span>19 车竞速</span><kbd>T</kbd></button>
+<div id="tools"><button id="sound" aria-label="声音" title="声音 M"><svg><use href="#ico-sound"/></svg></button><button id="camera" aria-label="切换视角" title="切换视角 C"><svg><use href="#ico-cam"/></svg></button><button id="reset" aria-label="回到路面" title="回到路面 R"><svg><use href="#ico-reset"/></svg></button><button id="pause" aria-label="暂停" title="暂停 Esc"><svg><use href="#ico-pause"/></svg></button></div>
+<div id="timing" hidden><span id="timer">00:00.00</span><b id="progress">1 / 18</b></div>
+<div id="standing" hidden><small>排名</small><b id="rank">19</b><span>/ 19</span></div>
+<div id="notice"></div><div id="count"></div><div id="guide" hidden><span>➤</span><b></b></div>
+<button id="map" aria-label="打开星糖岛地图" title="地图 Tab"><canvas id="radar" width="400" height="400"></canvas><div><svg><use href="#ico-map"/></svg></div></button>
+<div id="meter"><div class="reading"><span id="gear">N</span><b id="speed">0</b><em>km/h</em></div><div class="power"><span class="powerIcon"><svg><use href="#ico-bolt"/></svg></span><div class="bar"><div id="energy"></div></div></div><div class="caption">NITRO <span id="pct">100%</span></div></div>
+<div id="tips"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 驾驶</span><span><kbd>空格</kbd> 漂移</span><span><kbd>Shift</kbd> 氮气</span></div>
+<div id="touch"><div class="cluster left"><button data-key="left" aria-label="左转"><svg><use href="#ico-left"/></svg></button><button data-key="right" aria-label="右转"><svg style="transform:scaleX(-1)"><use href="#ico-left"/></svg></button></div><div class="cluster right"><button data-key="brake"><svg><use href="#ico-brake"/></svg>刹车</button><button data-key="gas"><svg><use href="#ico-gas"/></svg>油门</button><button data-key="drift">漂移</button><button data-key="nitro"><svg><use href="#ico-bolt"/></svg>氮气</button></div></div>
+</div>
+<div id="overlay" hidden><section><button id="close" aria-label="关闭">×</button>
+<div id="menu"><h2>中场休息</h2><p class="sub">星糖岛 · BUNNY DASH</p>
+<div class="paints"><b>兔跃 GT</b><button data-color="#ff408b" aria-label="樱桃粉"></button><button data-color="#2ad9c9" aria-label="薄荷绿"></button><button data-color="#ac77ff" aria-label="香芋紫"></button><button data-color="#ff9a20" aria-label="橘子汽水"></button><button data-color="#448cff" aria-label="天空蓝"></button></div>
+<p class="help">WASD 或方向键驾驶，按住 S 刹车或倒车。转弯时按空格漂移，按 Shift 喷射氮气。收集星星或漂移可补充氮气。</p>
+<p class="mobileHelp">按住油门出发，刹车可倒车。转向时按漂移，松开获得短暂加速。收集星星或漂移可补充氮气。</p>
+<div class="choices"><button id="resume" class="primary">继续驾驶</button><button id="newRace">环岛挑战</button><button id="showMap">海岛地图</button><button id="home">返回起点</button></div>
+<button id="changeInput">显示触控按键</button></div>
+<div id="atlas" hidden><h2>星糖岛</h2><p class="sub">点击地标，即可快速前往</p><canvas id="largeMap" width="800" height="800"></canvas></div>
+<div id="finish" hidden><h2>冲线成功！</h2><p class="sub">环岛竞速 · 19 辆赛车</p><strong id="result"></strong><p id="best"></p><div id="leaders"></div><div class="choices"><button id="again" class="primary">再来一圈</button><button id="roam">自由驾驶</button></div></div>
+</section></div>
+<div id="loading">正在驶入星糖岛…<noscript>请用支持 JavaScript 的浏览器打开游戏。</noscript></div>
+<script>window.addEventListener('error',function(e){if(!window.gameReady){var el=document.getElementById('loading');el.textContent='游戏加载失败：'+(e.message||'请下载完整的单文件版，用系统浏览器打开。');}},true);</script>
+<script src="three.min.js"></script><script src="world.js"></script><script src="car.js"></script><script src="sound.js"></script><script src="rivals.js"></script><script src="game.js"></script></body></html>
